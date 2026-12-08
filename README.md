@@ -10,7 +10,6 @@ The game is also a small **usable-security study**. It records how long each dec
 
 **Live demo:** https://dharmin09.github.io/phishing-or-not/
 
-
 ---
 
 ## Team
