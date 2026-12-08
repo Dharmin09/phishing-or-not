@@ -6,9 +6,10 @@ Players look at 10 made-up emails and sign-in pages and decide whether each one 
 
 The game is also a small **usable-security study**. It records how long each decision took and whether players checked where a button really goes before answering, so we can see which tricks fool people most.
 
-> Every company, person, email address and link in this game is fictional. Nothing in the game is clickable or sends data anywhere.
+> Every company, person, email address and link in this game is fictional. Nothing in the game is clickable, and the player's name and answers never leave their browser.
 
-**Live demo:** add your Netlify or GitHub Pages link here
+**Live demo:** https://dharmin09.github.io/phishing-or-not/
+
 
 ---
 
