@@ -71,13 +71,13 @@ const MESSAGES = [
   },
   {
     id: 'stream-payment', type: 'login', phishing: true,
-    url: 'http://chaiflix-account.help/login', secure: false,
-    tabTitle: 'Chaiflix: Update payment', brand: 'Chaiflix', brandColor: '#b3261e',
+    url: 'http://reelnook-account.help/login', secure: false,
+    tabTitle: 'ReelNook: Update payment', brand: 'ReelNook', brandColor: '#b3261e',
     heading: 'Your payment failed', text: 'Log in and update your card within 12 hours to keep watching.',
     fields: ['Email', 'Password', 'Card number', 'CVV'], button: 'Update and continue',
     lesson: 'A login page that also wants your card details is a big red flag.',
     clues: {
-      url: 'The address is chaiflix-account.help, not chaiflix.com. The browser also says "Not secure".',
+      url: 'The address is reelnook-account.help, not reelnook.com. The browser also says "Not secure".',
       page: 'A payment problem with a 12-hour deadline is a classic way to make you hurry.',
       fields: 'A real login page never asks for your card number and CVV along with your password.'
     }
@@ -118,40 +118,40 @@ const MESSAGES = [
   },
   {
     id: 'wallet-receipt', type: 'email', phishing: false,
-    fromName: 'Payloo', fromAddress: 'no-reply@payloo.in',
-    avatar: 'P', avatarColor: '#0f4c5c', time: 'Yesterday',
+    fromName: 'Rokda Pay', fromAddress: 'no-reply@rokdapay.in',
+    avatar: 'RP', avatarColor: '#0f4c5c', time: 'Yesterday',
     subject: 'You paid ₹240 to Spice Route Kitchen',
     greeting: 'Hi {name},',
     body: [
       'Payment successful. Transaction ID: 5821 4407 9913.',
-      "Didn't make this payment? Open the Payloo app and go to Help. Don't reply to this email."
+      "Didn't make this payment? Open the Rokda Pay app and go to Help. Don't reply to this email."
     ],
-    signoff: 'Payloo',
+    signoff: 'Rokda Pay',
     lesson: 'Real companies send you to their app for help, not to a link that asks you to log in.',
     clues: {
-      from: "The address ends in payloo.in, the app's real website.",
+      from: "The address ends in rokdapay.in, the app's real website.",
       subject: 'A receipt for something you really bought, with the exact amount.',
       body: 'For help it sends you to the app, instead of giving you a link to log in.'
     }
   },
   {
     id: 'wallet-cashback', type: 'email', phishing: true,
-    fromName: 'Payloo Rewards', fromAddress: 'rewards@payl00.in',
-    avatar: 'P', avatarColor: '#0f4c5c', time: 'Yesterday',
+    fromName: 'Rokda Pay Rewards', fromAddress: 'rewards@r0kdapay.in',
+    avatar: 'RP', avatarColor: '#0f4c5c', time: 'Yesterday',
     subject: 'Congratulations! ₹5,000 cashback is waiting for you',
     greeting: 'Dear Lucky Winner,',
     body: [
       'You have been selected for a special cashback offer.',
       'Claim within 2 hours by entering your UPI PIN on the next page.'
     ],
-    button: 'Claim ₹5,000', link: 'http://payl00.in/claim',
-    signoff: 'Payloo Rewards',
+    button: 'Claim ₹5,000', link: 'http://r0kdapay.in/claim',
+    signoff: 'Rokda Pay Rewards',
     lesson: 'You never need a PIN to receive money. A PIN only sends money out.',
     clues: {
-      from: 'Look closely: payl00.in has two zeros instead of the letter o. The real site is payloo.in.',
+      from: 'Look closely: r0kdapay.in has a zero instead of the letter o. The real site is rokdapay.in.',
       subject: "Free money you weren't expecting is almost always a trap.",
       body: 'It asks for your UPI PIN, and gives you only 2 hours.',
-      link: 'The button leads to payl00.in, the look-alike address.'
+      link: 'The button leads to r0kdapay.in, the look-alike address.'
     }
   },
   {
