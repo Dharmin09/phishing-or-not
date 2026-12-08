@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing or Not?</title>
+<meta name="claude:search" content="A phishing awareness game. Players enter their first name, then judge ten made-up emails and login pages as real or phishing, hover links to see where they go, and see numbered warning signs marked on each message. Ends with a score ring, stats, lessons and a copyable results table. Warm paper background, deep teal and hook orange, with an illustration of an envelope on a fishing hook.">
+<meta name="description" content="A game that teaches you to spot phishing emails and fake login pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <button class="brand" id="homeBtn" type="button" aria-label="Phishing or Not? Back to start">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 2v11.5a5.5 5.5 0 0 1-11 0V10l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Phishing or Not?
+  </button>
+</header>
+
+<main>
+  <!-- ========== SCREEN 1: START ========== -->
+  <section class="screen start" id="screenStart">
+    <div class="start-copy">
+      <h1>Can you spot the scam?</h1>
+      <p class="lede">Phishing messages pretend to be your bank, a delivery company or your boss, to trick you into handing over passwords or money. Look at 10 messages and decide: <b>real</b> or <b>phishing</b>?</p>
+
+      <form class="start-form" id="startForm" novalidate>
+        <label for="playerName">Your first name</label>
+        <div class="start-row">
+          <input id="playerName" maxlength="20" autocomplete="given-name" placeholder="e.g. Sam">
+          <button class="btn primary" type="submit">Start the game</button>
+        </div>
+        <p class="hint">Real companies greet you by name, so we'll put it in the messages. It never leaves this page.</p>
+      </form>
+
+      <ul class="facts">
+        <li><b>10</b> messages</li>
+        <li><b>3</b> minutes</li>
+        <li><b>0</b> real companies</li>
+      </ul>
+    </div>
+
+    <figure class="hero" aria-hidden="true">
+      <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
+        <rect class="sky" width="520" height="460"/>
+        <circle class="sun" cx="430" cy="92" r="46"/>
+        <!-- fishing line, hook and the caught envelope (they sway together) -->
+        <g class="catch">
+        <line class="line" x1="300" y1="0" x2="300" y2="132"/>
+        <path class="hook" d="M300 132 v34 a26 26 0 1 1 -26 -26"/>
+        <path class="hook" d="M274 140 l-10 -10"/>
+        <!-- the envelope caught on the hook -->
+        <g transform="rotate(-9 290 250)">
+          <rect class="env-shadow" x="182" y="196" width="230" height="150" rx="14"/>
+          <rect class="env" x="172" y="186" width="230" height="150" rx="14"/>
+          <path class="env-flap" d="M176 194 L287 272 L398 194"/>
+          <path class="env-fold" d="M176 330 L258 262 M398 330 L316 262"/>
+        </g>
+        <circle class="badge" cx="400" cy="196" r="26"/>
+        <rect class="badge-mark" x="397" y="181" width="6" height="18" rx="3"/>
+        <circle class="badge-mark" cx="400" cy="208" r="3.5"/>
+        </g>
+        <!-- water -->
+        <path class="sea-back" d="M0 372 C60 352 120 392 180 372 S300 352 360 372 S460 392 520 372 V460 H0 Z"/>
+        <path class="sea" d="M0 392 C70 372 130 410 200 392 S330 374 400 392 S480 408 520 394 V460 H0 Z"/>
+        <g class="fish"><ellipse cx="92" cy="428" rx="20" ry="9"/><path d="M110 428 l14 -9 v18 z"/></g>
+        <g class="fish"><ellipse cx="452" cy="436" rx="14" ry="6"/><path d="M439 436 l-10 -6 v12 z"/></g>
+        <circle class="bubble" cx="300" cy="416" r="5"/>
+        <circle class="bubble" cx="314" cy="402" r="3"/>
+        <circle class="bubble" cx="160" cy="410" r="3.5"/>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- ========== SCREEN 2: THE GAME ========== -->
+  <section class="screen" id="screenGame" hidden>
+    <div class="game-top">
+      <ol class="progress" id="progress" aria-label="Progress"></ol>
+      <span class="counter" id="counter">1 of 10</span>
+    </div>
+
+    <div class="game">
+      <div class="stage" id="stage"></div>
+
+      <aside class="panel" id="panel">
+        <div id="ask">
+          <h2>Real or phishing?</h2>
+          <p class="panel-tip">Check who sent it, what it asks for, and where it wants you to go. <b>Hover over or tap buttons</b> to see where they really lead.</p>
+          <div class="choices">
+            <button class="choice real" id="realBtn" type="button"><span class="choice-icon">✓</span><span>Looks real</span><kbd>R</kbd></button>
+            <button class="choice phish" id="phishBtn" type="button"><span class="choice-icon">!</span><span>It's phishing</span><kbd>P</kbd></button>
+          </div>
+        </div>
+
+        <div id="feedback" hidden>
+          <div class="verdict" id="verdict">
+            <span class="verdict-icon" id="verdictIcon"></span>
+            <div>
+              <p class="verdict-title" id="verdictTitle"></p>
+              <p class="verdict-truth" id="verdictTruth"></p>
+            </div>
+          </div>
+          <p class="lesson" id="lesson"></p>
+          <ol class="clues" id="clues"></ol>
+          <button class="btn primary next" id="nextBtn" type="button">Next message</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== SCREEN 3: RESULTS ========== -->
+  <section class="screen" id="screenResults" hidden>
+    <div class="results-hero">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-text"><b id="scoreNum">0</b><span>out of 10</span></div>
+      </div>
+      <div class="results-copy">
+        <h2 id="rankTitle">Scam spotter</h2>
+        <p id="rankText"></p>
+        <div class="stats">
+          <div class="stat"><b id="statCaught">0/5</b><span>phishing caught</span></div>
+          <div class="stat"><b id="statTrusted">0/5</b><span>real messages trusted</span></div>
+          <div class="stat"><b id="statLinks">0/0</b><span>buttons checked before answering</span></div>
+          <div class="stat"><b id="statTime">0:00</b><span>total time</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-cols">
+      <div>
+        <h3>What to remember</h3>
+        <ul class="missed" id="missed"></ul>
+      </div>
+      <div>
+        <h3>5 habits that stop most phishing</h3>
+        <ol class="habits">
+          <li><b>Read the sender's address</b>, not just the name. Watch for extra words and swapped letters, like 0 for o.</li>
+          <li><b>Check where a button goes</b> before you tap it. The real website is the part just before the first single slash.</li>
+          <li><b>Slow down</b> when a message rushes you, threatens you, or offers free money.</li>
+          <li><b>Never type an OTP, PIN or password</b> after clicking a link in a message.</li>
+          <li><b>Go around the message:</b> open the app or type the website yourself.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Your 10 decisions</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Message</th><th>It was</th><th>You said</th><th>Result</th><th>Checked button</th><th class="num">Time</th></tr></thead>
+        <tbody id="answers"></tbody>
+      </table>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn primary" id="againBtn" type="button">Play again</button>
+      <button class="btn ghost" id="copyBtn" type="button">Copy results for testing</button>
+      <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+    </div>
+    <textarea class="copy-box" id="copyBox" hidden aria-label="Results as CSV"></textarea>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Designed by Nikki Nalekar. Built by Dharmin Tank. Every company, person and link in this game is made up.</p>
+</footer>
+
+<script src="js/messages.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
